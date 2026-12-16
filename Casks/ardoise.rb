@@ -1,7 +1,7 @@
 cask "ardoise" do
-  version "2.27.0"
+  version "2.27.1"
   # Replaced by the release job together with the version.
-  sha256 "f381787a83feeb2d2d01d8fa0b073b03d6457e830b52263a752526b0f4024aee"
+  sha256 "d283aee581ea411b74c9ef2b9b7ee5bcad3975edb1eefcc2bc30434d0989162d"
 
   url "https://github.com/ardoise-editor/ardoise/releases/download/v#{version}/ardoise-v#{version}-macos-aarch64.zip"
   name "Ardoise"
