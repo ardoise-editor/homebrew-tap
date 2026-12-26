@@ -13,11 +13,20 @@ cask "ardoise" do
     strategy :github_latest
   end
 
+  # The app replaces itself with its own updater.
+  auto_updates true
   depends_on arch: :arm64
   depends_on macos: :big_sur
 
   app "Ardoise.app"
   binary "#{appdir}/Ardoise.app/Contents/MacOS/ardoise"
+
+  # The app is not notarized: drop the quarantine flag, or macOS can block it or run
+  # it from a read-only copy that its own updater cannot replace.
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/Ardoise.app"]
+  end
 
   zap trash: [
     "~/Library/Application Support/ardoise",
